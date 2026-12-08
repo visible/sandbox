@@ -88,6 +88,7 @@ Cleanup is provider-specific. These are the adapter defaults, not a portable pau
 | Daytona | Stops the sandbox and retains disk, subject to its archive and deletion policies | \`deleteOnStop: true\` permanently deletes it |
 | Modal | Terminates the sandbox | \`stop: "detach"\` leaves it running. Use volumes or filesystem snapshots for durable data |
 | CodeSandbox | Disconnects the session and shuts down the VM, saving files for a clean boot | \`stop: "hibernate"\` retains resumable memory state, \`"disconnect"\` only closes the session, and \`"delete"\` permanently deletes it |
+| Tuist | Deletes the sandbox | \`stop: "pause"\` keeps it resumable for 14 days, and \`"detach"\` leaves it running until its lifetime ends |
 
 Detached and retained resources may continue to consume quota or incur charges. Provider timeouts, idle policies, and snapshot retention still apply. A background process is not a portable keepalive. Local execution is not an isolation boundary for untrusted code.
 
@@ -172,6 +173,13 @@ Modal sandboxes via \`modal\`. Creates sandboxes inside a Modal app, maps file r
 - \`app\` (defaults to \`sandbox-sdk\`), \`image\`, \`ports\`.
 - Runtime network updates require explicit allowlists at creation. To start open and restrict later, set \`outboundCidrAllowlist: ["0.0.0.0/0"]\` and \`outboundDomainAllowlist: ["*"]\`. Pass both lists to \`raw.updateNetworkPolicy()\`; empty lists block outbound access. \`raw.filesystem.watch()\` yields native file events for absolute sandbox paths.
 - Credentials: \`MODAL_TOKEN_ID\` and \`MODAL_TOKEN_SECRET\`, or Modal CLI config.
+
+## Tuist (@sandbox-sdk/tuist)
+
+Linux and macOS sandbox VMs through Tuist's sandbox REST API. Set \`platform: "darwin"\` for a Mac with Xcode; \`xcodeVersion\`, \`osVersion\`, and \`repository\` imply it. With \`repository\`, the Mac boots from that repository's ready snapshot. Files go through buffered exec (512 KiB base64 reads, presigned uploads for writes over 64 KiB). \`spawn()\` starts detached commands with separate stdout and stderr streams. Create-time \`env\` is applied to every command, \`timeout\` sets the sandbox lifetime, and \`id\` attaches to an existing sandbox. Ports and snapshots are not normalized: macOS ports are on \`raw.client.exposePort()\` at members-only URLs that need a browser sign-in, and lifecycle (pause, resume, extend, archive), stdin, and uploads are on \`raw.client\`.
+
+- \`token\`, \`account\`, \`url\`, \`platform\`, \`xcodeVersion\`, \`osVersion\`, \`repository\`, \`vcpus\`, \`memoryMb\`, \`stop\` (\`delete\` default, or \`pause\`, \`detach\`).
+- Credentials: \`TUIST_TOKEN\` (an account token with \`account:sandboxes:write\`) and \`TUIST_ACCOUNT\`.
 
 ## Vercel (@sandbox-sdk/vercel)
 
@@ -470,7 +478,7 @@ bun run verify:e2b
 bun run verify:daytona:snapshot-delete
 \`\`\`
 
-Each provider has its own script: \`verify:blaxel\`, \`verify:cloudflare\`, \`verify:cloudflare:bridge\`, \`verify:codesandbox\`, \`verify:daytona\`, \`verify:daytona:snapshot-delete\`, \`verify:e2b\`, \`verify:modal\`, and \`verify:vercel\`. The bridge verifier is optional and uses \`CLOUDFLARE_BRIDGE_URL\` with \`CLOUDFLARE_BRIDGE_TOKEN\`. Daytona snapshot deletion is separately opt-in and requires \`DAYTONA_SNAPSHOT_DELETE_API_KEY\` with sandbox access, \`create:snapshots\`, and \`delete:snapshots\`. Credentials are read from \`.env.local\` and stay in host env, never sandbox env.`;
+Each provider has its own script: \`verify:blaxel\`, \`verify:cloudflare\`, \`verify:cloudflare:bridge\`, \`verify:codesandbox\`, \`verify:daytona\`, \`verify:daytona:snapshot-delete\`, \`verify:e2b\`, \`verify:modal\`, \`verify:tuist\`, and \`verify:vercel\`. The bridge verifier is optional and uses \`CLOUDFLARE_BRIDGE_URL\` with \`CLOUDFLARE_BRIDGE_TOKEN\`. Daytona snapshot deletion is separately opt-in and requires \`DAYTONA_SNAPSHOT_DELETE_API_KEY\` with sandbox access, \`create:snapshots\`, and \`delete:snapshots\`. Credentials are read from \`.env.local\` and stay in host env, never sandbox env.`;
 
 const adapterAuthoring = `# Adapter authoring
 
@@ -566,7 +574,7 @@ export const docs: readonly Doc[] = [
   {
     body: adapters,
     slug: "adapters",
-    summary: "the eight providers and how to configure each",
+    summary: "the nine providers and how to configure each",
     title: "Adapters",
   },
   {

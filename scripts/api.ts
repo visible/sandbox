@@ -43,6 +43,7 @@ const folders = [
   "daytona",
   "e2b",
   "modal",
+  "tuist",
   "vercel",
 ] as const;
 

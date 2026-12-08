@@ -205,7 +205,8 @@ resize; Modal create-time volumes, cloud bucket mounts, secrets, tags, connect
 tokens, PTY, GPUs, and filesystem or directory snapshots; Blaxel create-time
 volumes, drives, previews, sessions, system upgrades, and codegen; and
 CodeSandbox VM lifecycle, preview tokens, sessions, interpreters, terminals,
-and file watchers.
+and file watchers; and Tuist sandbox lifecycle, command stdin, uploads, and
+members-only macOS ports.
 
 E2B connection settings that must exist before a sandbox is created stay typed
 on `e2b(...)`: use `apiHeaders` for custom control-plane headers, `proxy` for
@@ -384,6 +385,7 @@ CodeSandbox config and replay tests.
 - Daytona: `DAYTONA_API_KEY`; include `delete:snapshots` when using `snapshots.delete()`
 - E2B: `E2B_API_KEY`
 - Modal: `MODAL_TOKEN_ID` and `MODAL_TOKEN_SECRET`, or Modal CLI config
+- Tuist: `TUIST_TOKEN` (an account token with `account:sandboxes:write`) and `TUIST_ACCOUNT`; set `TUIST_URL` for another server
 - Vercel: `VERCEL_TOKEN`, `VERCEL_TEAM_ID`, and `VERCEL_PROJECT_ID`, or `VERCEL_OIDC_TOKEN` when the access-token configuration is absent
 
 The default Daytona verifier does not create or delete durable snapshots. To

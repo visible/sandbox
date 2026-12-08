@@ -28,4 +28,5 @@ export const CodeSandbox = make("codesandbox", "CodeSandbox");
 export const Daytona = make("daytona", "Daytona");
 export const E2B = make("e2b", "E2B");
 export const Modal = make("modal", "Modal");
+export const Tuist = make("tuist", "Tuist");
 export const Vercel = make("vercel", "Vercel");

@@ -15,6 +15,7 @@
       "@sandbox-sdk/e2b",
       "@sandbox-sdk/local",
       "@sandbox-sdk/modal",
+      "@sandbox-sdk/tuist",
       "@sandbox-sdk/vercel"
     ]
   ],

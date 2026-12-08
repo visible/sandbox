@@ -354,6 +354,12 @@ const allRows = (context: Context): readonly Row[] => [
   daytonaRow(context),
   e2bRow(context),
   modalRow(context),
+  complete(
+    "tuist",
+    "bun run verify:tuist",
+    ["TUIST_TOKEN with TUIST_ACCOUNT"],
+    has("TUIST_TOKEN", context) && has("TUIST_ACCOUNT", context)
+  ),
   vercelRow(context),
 ];
 

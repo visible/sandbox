@@ -42,6 +42,7 @@ import { DaytonaClient, daytona } from "@sandbox-sdk/daytona";
 import { e2b } from "@sandbox-sdk/e2b";
 import { local } from "@sandbox-sdk/local";
 import { ModalClient, modal } from "@sandbox-sdk/modal";
+import { tuist } from "@sandbox-sdk/tuist";
 import {
   defineVercelSandboxProxy,
   vercel,
@@ -106,6 +107,7 @@ const entrypoints = {
   text,
   timeout,
   tools,
+  tuist,
   unsupported,
   updateLifecycle,
   updateNetwork,

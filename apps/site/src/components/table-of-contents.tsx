@@ -30,6 +30,7 @@ const sections: Section[] = [
       { id: "adapter-daytona", label: "Daytona" },
       { id: "adapter-e2b", label: "E2B" },
       { id: "adapter-modal", label: "Modal" },
+      { id: "adapter-tuist", label: "Tuist" },
       { id: "adapter-vercel", label: "Vercel" },
     ],
     id: "adapters",

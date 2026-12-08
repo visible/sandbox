@@ -21,3 +21,4 @@ credentials.
 - `vercel-fork.ts`
 - `cloudflare.ts`
 - `modal.ts`
+- `tuist.ts`

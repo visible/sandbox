@@ -2816,6 +2816,103 @@ re-exported from `modal`
 export { ModalClient } from "modal";
 ```
 
+## @sandbox-sdk/tuist
+
+Tuist adapter for Sandbox SDK
+
+### types
+
+#### `TuistRaw`
+
+native Tuist objects exposed as `sandbox.raw`
+
+use `client` for lifecycle (pause, resume, extend, archive), detached command
+stdin, presigned uploads, and members-only HTTPS ports on macOS sandboxes
+
+**example**
+
+```ts
+await sandbox.raw.client.extend(sandbox.id, 3600);
+```
+
+```ts
+export type TuistRaw = Readonly<{
+  /** REST client bound to the adapter's account and token */
+  client: TuistClient;
+  /** sandbox as Tuist answered when the adapter created or attached to it */
+  sandbox: TuistSandboxData;
+}>;
+```
+
+#### `Tuist`
+
+Tuist adapter configuration
+
+```ts
+export type Tuist = Readonly<{
+  /** account token with `account:sandboxes:write`; defaults to `TUIST_TOKEN` */
+  token?: string;
+  /** account handle that owns the sandboxes; defaults to `TUIST_ACCOUNT` */
+  account?: string;
+  /** Tuist server URL; defaults to `TUIST_URL`, then `https://tuist.dev` */
+  url?: string;
+  /** existing client, which takes precedence over token, account, url, and fetch */
+  client?: TuistClient;
+  /** fetch implementation used by the created client */
+  fetch?: typeof fetch;
+  /** `linux` (default) or `darwin`; `xcodeVersion`, `osVersion`, and `repository` imply `darwin` */
+  platform?: TuistPlatform;
+  /** sandbox template name; create input `template` wins */
+  template?: string;
+  /** macOS only: exact Xcode version such as `26.1.1` */
+  xcodeVersion?: string;
+  /** macOS only: macOS release such as `macos-27` */
+  osVersion?: string;
+  /** macOS only: `owner/name` GitHub repository whose ready snapshot the sandbox boots from */
+  repository?: string;
+  /** vCPUs of the shape: Linux 2, 4, or 8 (memory follows); macOS 8 */
+  vcpus?: 2 | 4 | 8;
+  /** memory of the shape: Linux 4096, 8192, or 16384; macOS 8192, 16384, or 24576 */
+  memoryMb?: 4096 | 8192 | 16384 | 24576;
+  /** workspace disk in GB, 1 to 100 */
+  workspaceGb?: number;
+  /** Linux only: vCPUs guaranteed while running */
+  guaranteedVcpus?: number;
+  /** default working directory, created on start; defaults to the guest's working directory */
+  cwd?: string;
+  /** environment applied to every normalized command; rejects `TUIST_TOKEN` */
+  env?: Readonly<Record<string, string>>;
+  /** what `stop()` does: delete (default), pause (resumable, kept 14 days), or detach (leave running) */
+  stop?: "delete" | "detach" | "pause";
+}>;
+```
+
+### functions
+
+#### `tuist`
+
+create a Tuist sandbox adapter for Linux or macOS sandboxes
+
+files go through buffered exec (base64, 512 KiB per read) and presigned
+uploads for writes over 64 KiB; background commands stream stdout and stderr
+separately; create input `id` attaches to an existing sandbox and `timeout`
+sets its lifetime
+
+**example**
+
+```ts
+import { withSandbox } from "@sandbox-sdk/core";
+import { tuist } from "@sandbox-sdk/tuist";
+
+await withSandbox({ adapter: tuist({ platform: "darwin" }) }, (sandbox) =>
+  sandbox.process.shell("xcodebuild -version")
+);
+```
+
+```ts
+export declare const tuist: (options?: Tuist) => Adapter<TuistRaw>;
+```
+
 ## @sandbox-sdk/vercel
 
 Vercel Sandbox adapter for Sandbox SDK

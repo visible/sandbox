@@ -7,6 +7,7 @@ import { Daytona } from "./daytona";
 import { E2B } from "./e2b";
 import { Local } from "./local";
 import { Modal } from "./modal";
+import { Tuist } from "./tuist";
 import { Vercel } from "./vercel";
 
 export const Adapters = () => (
@@ -32,6 +33,7 @@ export const Adapters = () => (
     <Daytona />
     <E2B />
     <Modal />
+    <Tuist />
     <Vercel />
   </section>
 );

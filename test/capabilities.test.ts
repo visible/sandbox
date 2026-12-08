@@ -14,6 +14,7 @@ import { daytona } from "@sandbox-sdk/daytona";
 import { e2b } from "@sandbox-sdk/e2b";
 import { local } from "@sandbox-sdk/local";
 import { modal } from "@sandbox-sdk/modal";
+import { tuist } from "@sandbox-sdk/tuist";
 import { vercel } from "@sandbox-sdk/vercel";
 
 const equal = (actual: Capabilities, expected: Capabilities): void => {
@@ -226,6 +227,29 @@ test("adapters expose exact capability contracts", () => {
       streaming: "separate",
     }
   );
+
+  const tuistBase: Capabilities = {
+    environment: "separate",
+    fileStreaming: "buffered",
+    files: true,
+    ports: false,
+    processExec: true,
+    processSpawn: "separate",
+    snapshotCreate: false,
+    snapshotDelete: false,
+    snapshotRestore: false,
+    snapshotSource: false,
+    streaming: "separate",
+  };
+  equal(tuist().capabilities, { ...tuistBase, raw: { lifecycle: "dynamic" } });
+  equal(tuist({ platform: "darwin" }).capabilities, {
+    ...tuistBase,
+    raw: { lifecycle: "dynamic", previews: "dynamic" },
+  });
+  equal(tuist({ xcodeVersion: "26.1.1" }).capabilities, {
+    ...tuistBase,
+    raw: { lifecycle: "dynamic", previews: "dynamic" },
+  });
 });
 
 test("cloudflare previews require application routing", () => {

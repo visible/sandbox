@@ -31,6 +31,7 @@ const COLUMNS = [
   { key: "daytona", label: "Daytona", parent: "Daytona" },
   { key: "e2b", label: "E2B", parent: "E2B" },
   { key: "modal", label: "Modal", parent: "Modal" },
+  { key: "tuist", label: "Tuist", parent: "Tuist" },
   { key: "vercel", label: "Vercel", parent: "Vercel" },
 ] as const;
 
@@ -47,6 +48,7 @@ const ROWS: { capability: string; cells: Record<ColumnKey, Cell> }[] = [
       e2b: ok,
       local: ok,
       modal: ok,
+      tuist: ok,
       vercel: ok,
     },
   },
@@ -66,6 +68,9 @@ const ROWS: { capability: string; cells: Record<ColumnKey, Cell> }[] = [
       modal: warn(
         "Modal returns file bytes from its current JavaScript API, so the adapter creates a web stream after the file is buffered."
       ),
+      tuist: warn(
+        "Tuist has no file endpoint, so the adapter reads files through exec in 512 KiB base64 chunks and writes large files through presigned uploads."
+      ),
       vercel: ok,
     },
   },
@@ -79,6 +84,7 @@ const ROWS: { capability: string; cells: Record<ColumnKey, Cell> }[] = [
       e2b: ok,
       local: ok,
       modal: ok,
+      tuist: ok,
       vercel: ok,
     },
   },
@@ -96,6 +102,7 @@ const ROWS: { capability: string; cells: Record<ColumnKey, Cell> }[] = [
       modal: no(
         "Modal exposes one-shot command execution in this adapter. Background process handles are not normalized because the current SDK process object has no stable kill handle."
       ),
+      tuist: ok,
       vercel: ok,
     },
   },
@@ -114,6 +121,9 @@ const ROWS: { capability: string; cells: Record<ColumnKey, Cell> }[] = [
       ),
       modal: warn(
         "Modal ports must be declared when the sandbox is created, then exposed through Modal tunnels."
+      ),
+      tuist: no(
+        "Tuist exposes macOS ports at members-only URLs that require a browser sign-in, so they stay on raw.client.exposePort(). Linux sandboxes expose no ports."
       ),
       vercel: ok,
     },
@@ -142,6 +152,7 @@ const ROWS: { capability: string; cells: Record<ColumnKey, Cell> }[] = [
       modal: warn(
         "Modal supports filesystem snapshot creation. Restore is tracked separately because in-place restore is not normalized yet."
       ),
+      tuist: no("Tuist has no user-facing snapshot API."),
       vercel: warn(
         "Vercel supports snapshot creation. Creating a snapshot stops the running sandbox."
       ),
@@ -171,6 +182,7 @@ const ROWS: { capability: string; cells: Record<ColumnKey, Cell> }[] = [
       modal: warn(
         "Modal deletes the filesystem snapshot image. Deletion is irreversible and later sandboxes cannot start from it."
       ),
+      tuist: no("Tuist has no user-facing snapshot API."),
       vercel: warn(
         "Vercel permanently removes the durable snapshot. Delete it only after every dependent sandbox has been created. A stopped named sandbox rebuilds on its next getOrCreate when its current snapshot is gone."
       ),
@@ -198,6 +210,7 @@ const ROWS: { capability: string; cells: Record<ColumnKey, Cell> }[] = [
       modal: no(
         "Modal can create filesystem snapshots, but in-place restore is not exposed by the normalized adapter."
       ),
+      tuist: no("Tuist has no user-facing snapshot API."),
       vercel: warn(
         "Vercel restore updates the named sandbox current snapshot and stops the active session so the next operation resumes from that snapshot."
       ),
@@ -227,6 +240,9 @@ const ROWS: { capability: string; cells: Record<ColumnKey, Cell> }[] = [
       modal: warn(
         "Modal can create a sandbox from a Modal image id through the shared snapshot create option."
       ),
+      tuist: no(
+        "Tuist has no user-facing snapshots. macOS sandboxes can boot from a repository's ready snapshot through the repository option."
+      ),
       vercel: warn(
         "Vercel can create a new sandbox from a snapshot id at create time."
       ),
@@ -244,6 +260,9 @@ const ROWS: { capability: string; cells: Record<ColumnKey, Cell> }[] = [
       e2b: ok,
       local: ok,
       modal: ok,
+      tuist: warn(
+        "Tuist has no sandbox environment. The adapter applies create-time values to each normalized command."
+      ),
       vercel: ok,
     },
   },
@@ -270,6 +289,9 @@ const ROWS: { capability: string; cells: Record<ColumnKey, Cell> }[] = [
       ),
       modal: no(
         "Secrets are not normalized in this adapter. Pass environment values explicitly or use Modal-native secrets through raw."
+      ),
+      tuist: no(
+        "Secrets are not normalized in this adapter. Pass environment values explicitly."
       ),
       vercel: no(
         "Secrets are not normalized in this adapter. Pass environment values explicitly or use Vercel-native project configuration outside the shared SDK surface."

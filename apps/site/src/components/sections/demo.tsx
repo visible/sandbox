@@ -44,6 +44,12 @@ const ADAPTERS = [
     label: "Modal",
   },
   {
+    config: `tuist({ platform: "darwin" })`,
+    id: "tuist",
+    import: `import { tuist } from "@sandbox-sdk/tuist";`,
+    label: "Tuist",
+  },
+  {
     config: `vercel({ image: "vercel/sandbox/universal" })`,
     id: "vercel",
     import: `import { vercel } from "@sandbox-sdk/vercel";`,

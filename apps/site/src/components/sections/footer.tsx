@@ -13,6 +13,7 @@ const providerLinks = [
   { href: "https://www.daytona.io", label: "daytona" },
   { href: "https://e2b.dev", label: "e2b" },
   { href: "https://modal.com/sandboxes", label: "modal" },
+  { href: "https://tuist.dev", label: "tuist" },
   { href: "https://vercel.com/sandbox", label: "vercel" },
 ];
 

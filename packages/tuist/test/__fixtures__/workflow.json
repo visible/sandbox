@@ -1,0 +1,107 @@
+{
+  "coverage": {
+    "features": [
+      "capabilities",
+      "files.mkdir",
+      "files.write",
+      "files.write.bytes",
+      "files.write.arrayBuffer",
+      "files.write.blob",
+      "files.write.readableStream",
+      "files.exists",
+      "files.read",
+      "files.stream",
+      "files.text",
+      "files.list",
+      "files.remove",
+      "environment.create",
+      "process.exec",
+      "process.exec.options",
+      "process.shell",
+      "process.shell.options",
+      "process.spawnShell",
+      "process.spawnShell.stderr",
+      "process.spawnShell.stdout",
+      "process.failure",
+      "sandbox.stop"
+    ],
+    "fixture": "workflow",
+    "provider": "tuist",
+    "uncovered": [
+      "ports.expose",
+      "snapshots.create",
+      "snapshots.delete",
+      "snapshots.restore",
+      "snapshotSource"
+    ]
+  },
+  "payload": {
+    "capabilities": {
+      "environment": "separate",
+      "fileStreaming": "buffered",
+      "files": true,
+      "ports": false,
+      "processExec": true,
+      "processSpawn": "separate",
+      "raw": {
+        "lifecycle": "dynamic"
+      },
+      "snapshotCreate": false,
+      "snapshotDelete": false,
+      "snapshotRestore": false,
+      "snapshotSource": false,
+      "streaming": "separate"
+    },
+    "commands": {
+      "create": "create-env",
+      "exec": "exec-env",
+      "shell": "shell-env"
+    },
+    "exec": {
+      "code": 0,
+      "ok": true,
+      "stderr": "",
+      "stdout": "hello from tuist"
+    },
+    "failure": {
+      "code": 7,
+      "ok": false,
+      "stderr": "failed\n",
+      "stdout": ""
+    },
+    "file": {
+      "exists": true,
+      "listed": true,
+      "read": "hello from tuist",
+      "stream": "hello from tuist",
+      "text": "hello from tuist"
+    },
+    "inputs": {
+      "blob": "blob",
+      "buffer": "buffer",
+      "bytes": "bytes",
+      "stream": "stream"
+    },
+    "ok": true,
+    "provider": "tuist",
+    "shell": {
+      "code": 0,
+      "ok": true,
+      "stderr": "",
+      "stdout": "hello from tuist"
+    },
+    "spawn": {
+      "code": 0,
+      "ok": true,
+      "stderr": "",
+      "stdout": "hello from tuist",
+      "output": "hello from tuist",
+      "stderrStream": "",
+      "stdoutStream": "hello from tuist"
+    },
+    "unsupported": {
+      "spawn": false,
+      "spawnShell": false
+    }
+  }
+}

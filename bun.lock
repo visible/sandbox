@@ -20,6 +20,7 @@
         "@sandbox-sdk/e2b": "workspace:*",
         "@sandbox-sdk/local": "workspace:*",
         "@sandbox-sdk/modal": "workspace:*",
+        "@sandbox-sdk/tuist": "workspace:*",
         "@sandbox-sdk/vercel": "workspace:*",
         "@types/node": "^20.19.43",
         "ai": "^6.0.322",
@@ -198,6 +199,17 @@
       "dependencies": {
         "@sandbox-sdk/core": "workspace:*",
         "modal": "^0.11.1",
+      },
+      "devDependencies": {
+        "@types/node": "^20.19.43",
+        "typescript": "^6.0.3",
+      },
+    },
+    "packages/tuist": {
+      "name": "@sandbox-sdk/tuist",
+      "version": "0.0.0",
+      "dependencies": {
+        "@sandbox-sdk/core": "workspace:*",
       },
       "devDependencies": {
         "@types/node": "^20.19.43",
@@ -1237,6 +1249,8 @@
     "@sandbox-sdk/modal": ["@sandbox-sdk/modal@workspace:packages/modal"],
 
     "@sandbox-sdk/site": ["@sandbox-sdk/site@workspace:apps/site"],
+
+    "@sandbox-sdk/tuist": ["@sandbox-sdk/tuist@workspace:packages/tuist"],
 
     "@sandbox-sdk/vercel": ["@sandbox-sdk/vercel@workspace:packages/vercel"],
 

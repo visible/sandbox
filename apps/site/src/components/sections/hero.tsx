@@ -23,6 +23,7 @@ const iconMeta: Record<keyof typeof icons, { label: string; href?: string }> = {
   E2B: { href: "https://e2b.dev", label: "E2B" },
   Local: { label: "Local" },
   Modal: { href: "https://modal.com/sandboxes", label: "Modal" },
+  Tuist: { href: "https://tuist.dev", label: "Tuist" },
   Vercel: { href: "https://vercel.com/sandbox", label: "Vercel" },
 };
 
@@ -34,13 +35,14 @@ const iconOrder = [
   "Daytona",
   "E2B",
   "Modal",
+  "Tuist",
   "Vercel",
 ] as const satisfies (keyof typeof icons)[];
 
 const iconList = iconOrder.map((name) => [name, icons[name]] as const);
 
 const stats = [
-  { label: "providers", value: "8" },
+  { label: "providers", value: "9" },
   { label: "capabilities", value: "gated" },
   { label: "license", value: "MIT" },
 ] as const;

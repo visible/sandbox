@@ -75,6 +75,7 @@ describe("credentialRows", () => {
       "daytona",
       "e2b",
       "modal",
+      "tuist",
       "vercel",
       "cloudflare-bridge",
       "daytona-snapshot-delete",

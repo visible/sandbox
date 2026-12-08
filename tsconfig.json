@@ -30,6 +30,9 @@
     },
     {
       "path": "./packages/codesandbox"
+    },
+    {
+      "path": "./packages/tuist"
     }
   ],
   "compilerOptions": {
